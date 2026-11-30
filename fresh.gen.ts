@@ -19,7 +19,7 @@ import * as $skills from "./islands/skills.tsx";
 import * as $socials_island from "./islands/socials_island.tsx";
 import * as $text_animate from "./islands/text_animate.tsx";
 import * as $timeline from "./islands/timeline.tsx";
-import { type Manifest } from "$fresh/server.ts";
+import type { Manifest } from "$fresh/server.ts";
 
 const manifest = {
   routes: {
