@@ -152,13 +152,10 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-        <section className="flex flex-col items-center justify-between gap-5 py-10 sm:flex-row">
-          <div>
-            <p className="font-bold dark:text-white">Let’s work together</p>
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              Pune, Maharashtra, India
-            </p>
+        
+        <section className="items-center justify-center gap-5 py-10">
+          <div className="text-center py-10">
+            <p className="font-bold dark:text-white">Let's connect, below are my socials</p>
           </div>
           <SocialIsland />
         </section>

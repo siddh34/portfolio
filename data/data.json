@@ -111,6 +111,8 @@
       "startDate": "Feb 2025",
       "endDate": "Present",
       "description": [
+        "Wrote medical data extractor which extracted terrabyte-scale datasets in months. Also implemented monitoring for extractor",
+        "Implemented multi tenant cognito with google & SAML authentication",
         "Operated AWS WAF, API Gateway, SNS/SQS, Amazon Cognito, and Amazon EKS with Flux CD-based GitOps deployments.",
         "Built monitoring with kube-prometheus-stack, YACE, Grafana, and Loki.",
         "Designed MongoDB infrastructure with Python helpers, Terraform VPC links, and automated application database roles.",
