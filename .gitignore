@@ -7,5 +7,10 @@
 
 # Fresh build directory
 _fresh/
+# Cloudflare and Vite build output
+.cloudflare/
+.wrangler/
+.vite/
+dist/
 # npm dependencies
 node_modules/

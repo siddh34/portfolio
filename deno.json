@@ -2,27 +2,31 @@
   "lock": false,
   "tasks": {
     "check": "deno fmt --check && deno lint && deno check **/*.ts && deno check **/*.tsx",
-    "cli": "echo \"import '\\$fresh/src/dev/cli.ts'\" | deno run --unstable -A -",
-    "manifest": "deno task cli manifest $(pwd)",
-    "start": "deno run -A --watch=static/,routes/ dev.ts",
-    "build": "deno run -A dev.ts build",
-    "preview": "deno run -A main.ts",
-    "update": "deno run -A -r https://fresh.deno.dev/update ."
+    "dev": "deno task build && deno run -A npm:vite preview",
+    "build": "deno run -A npm:vite build --mode fresh && deno run -A npm:vite build",
+    "preview": "deno run -A npm:vite preview",
+    "start": "deno serve -A _fresh/server.js",
+    "deploy": "deno task build && wrangler deploy"
   },
-  "lint": { "rules": { "tags": ["fresh", "recommended"] } },
   "exclude": ["**/_fresh/*"],
   "imports": {
-    "$fresh/": "https://deno.land/x/fresh@1.7.3/",
-    "axios": "https://esm.sh/axios@0.24.0",
-    "preact": "https://esm.sh/preact@10.22.0",
-    "preact/": "https://esm.sh/preact@10.22.0/",
-    "@preact/signals": "https://esm.sh/*@preact/signals@1.2.2",
-    "@preact/signals-core": "https://esm.sh/*@preact/signals-core@1.5.1",
+    "@cloudflare/vite-plugin": "npm:@cloudflare/vite-plugin@^1.72.2",
+    "@fresh/plugin-vite": "jsr:@fresh/plugin-vite@^1",
+    "@types/babel__core": "npm:@types/babel__core@^7",
+    "autoprefixer": "npm:autoprefixer@^10",
+    "fresh": "jsr:@fresh/core@^2",
+    "preact": "npm:preact@^10",
+    "preact/": "npm:/preact@^10/",
+    "@preact/signals": "npm:@preact/signals@^2",
+    "@preact/signals-core": "npm:@preact/signals-core@^1",
     "tailwindcss": "npm:tailwindcss@3.4.1",
-    "tailwindcss/": "npm:/tailwindcss@3.4.1/",
-    "tailwindcss/plugin": "npm:/tailwindcss@3.4.1/plugin.js",
-    "$std/": "https://deno.land/std@0.216.0/"
+    "vite": "npm:vite@^7.3.8",
+    "wrangler": "npm:wrangler@^4.173.1"
   },
-  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "preact" },
-  "nodeModulesDir": true
+  "compilerOptions": {
+    "jsx": "precompile",
+    "jsxImportSource": "preact",
+    "types": ["vite/client"]
+  },
+  "nodeModulesDir": "auto"
 }
