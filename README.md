@@ -20,3 +20,4 @@ deno task deploy
 
 `deno task deploy` requires Wrangler to be authenticated with a Cloudflare
 account.
+
