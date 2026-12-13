@@ -1,4 +1,4 @@
-import { type PageProps } from "$fresh/server.ts";
+import type { PageProps } from "fresh";
 
 export default function App({ Component }: PageProps) {
   return (
@@ -10,7 +10,6 @@ export default function App({ Component }: PageProps) {
           content="width=device-width, initial-scale=1.0"
         />
         <title>Siddharth Sutar</title>
-        <link rel="stylesheet" href="/styles.css" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

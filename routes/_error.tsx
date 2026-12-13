@@ -1,6 +1,23 @@
-import { Head } from "$fresh/runtime.ts";
+import { HttpError, type PageProps } from "fresh";
+import { Head } from "fresh/runtime";
 
-export default function Error404() {
+export default function ErrorPage({ error }: PageProps) {
+  const isNotFound = error instanceof HttpError && error.status === 404;
+
+  if (!isNotFound) {
+    return (
+      <>
+        <Head>
+          <title>500 - Server error</title>
+        </Head>
+        <main class="px-4 py-8 mx-auto">
+          <h1 class="text-4xl font-bold">500 - Something went wrong</h1>
+          <a href="/" class="underline">Go back home</a>
+        </main>
+      </>
+    );
+  }
+
   return (
     <>
       <Head>
